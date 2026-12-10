@@ -50,10 +50,11 @@ Com uma única conta baixada, todos os comandos usam essa conta. Com mais de uma
 | `push` | Enviar as alterações pendentes; opções abaixo |
 | `preview` | Link para a pré-visualização da Meta: `mae preview <ad or creative id>`; `--format INSTAGRAM_STORY` (ou `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`, `INSTAGRAM_REELS`…), `--open` abre a pré-visualização |
 | `limits` | Os limites da API da conta neste momento (uma chamada leve) |
+| `stats` | Quanto as campanhas, os conjuntos de anúncios ou os anúncios gastaram e trouxeram num período, lido na Meta: `mae stats adsets --period last_30d --sort cpr`. Níveis: `campaigns`, `adsets`, `ads`, `account`. Períodos: `today`, `yesterday`, `last_7d`, `last_30d`, `this_month`, `last_month`, `maximum` e os outros do [modo Analytics](/pt-br/guides/analytics/), ou dias: `2026-11-01..2026-11-13`. Ordene por `spend`, `results`, `cpr`, `impressions`, `reach`, `clicks`, `ctr`, `cpc`, `cpm`, `leads`, `purchases` ou `roas`; `--limit 10` mostra os 10 primeiros |
 | `library` | Pixels, conversões personalizadas e públicos, e onde são usados; `--refresh` baixa tudo de novo |
 | `events` | Contagens de eventos de um pixel, lidas na Meta: `mae events [pixel id] --days 7` |
 | `audience` | `mae audience <id>` mostra um público; `mae audience <id> include <ad set ids>` (ou `exclude`, `remove`) muda os conjuntos de anúncios, como edição local |
-| `token` | O token de acesso: `status`, `set`, `logout`, `login`, `delete`. Veja [Token de acesso](/pt-br/access-token/) |
+| `token` | O token de acesso: `status`, `set`, `connect`, `logout`, `login`, `delete`. Veja [Token de acesso](/pt-br/access-token/) |
 | `gui` | Abrir o editor |
 | `path` | Mostrar o caminho do arquivo da conta |
 | `mcp` | Oferecer o editor a agentes de IA pelo MCP; `--allow-push` deixa que eles enviem também. Veja [Agentes de IA (MCP)](/pt-br/guides/ai-agents/) |

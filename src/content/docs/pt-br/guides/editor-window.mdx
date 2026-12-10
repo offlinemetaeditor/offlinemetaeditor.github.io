@@ -9,13 +9,15 @@ import WindowMap from '../../../../components/WindowMap.astro';
 
 1. **Menu.** Todos os comandos, com o atalho de teclado à direita.
 2. **Abas.** Cada aba mostra uma conta com a sua própria visão. Veja [Abas e favoritos](/pt-br/guides/tabs-and-favorites/).
-3. **Barra de ferramentas.** O nome da conta, o id, a moeda, o fuso horário e quando ela foi baixada; **API 12%** é
-   quanto do limite da Meta a conta já usou (veja [Como funciona a sincronização](/pt-br/reference/how-sync-works/#limites-da-api)).
-   À direita: **📂 Accounts**, **Audiences**, **Events Manager**, **⟳ Download**, **✔ Check**,
-   **⬆ Push N changes** e **⚙** Settings. "unsaved" aparece por um instante depois de uma edição, até o editor
-   salvar.
+3. **Barra de ferramentas.** Os botões: **📂 Accounts**, **Audiences**, **Events Manager**, **⬇ Download**,
+   **⬆ Push N changes** (o **▾** dele guarda o **✔ Check** e o **Discard changes**) e **⚙** Settings. Depois, o
+   nome da conta, o id, a moeda, o fuso horário e quando ela foi baixada; **API 12%** é quanto do limite da Meta a
+   conta já usou (veja [Como funciona a sincronização](/pt-br/reference/how-sync-works/#limites-da-api)).
+   **⚠ Login ends in N d** aparece quando o seu login está perto de acabar: clique nele para entrar de novo.
+   "unsaved" aparece por um instante depois de uma edição, até o editor salvar.
 4. **Barra de favoritos.** Seleções e visões salvas. Tools → Favorites bar esconde a barra.
-5. **Árvore.** As campanhas e os conjuntos de anúncios delas, com um ponto de status. Clique numa campanha para ver
+5. **Árvore.** As campanhas e os conjuntos de anúncios delas, com um ponto de status e o sinal das alterações
+   pendentes. Clique numa campanha para ver
    os conjuntos dela, ou num conjunto para ver os anúncios dele; <kbd>Ctrl</kbd>+clique adiciona ou remove um item.
    A caixa no topo faz a busca, e as duas listas logo abaixo ordenam a árvore (ordem da Meta, nome, ativos primeiro,
    mais novos, mais antigos, maior orçamento, alterações pendentes primeiro) e a filtram.
@@ -41,14 +43,16 @@ sobe de volta.
 
 ## O que cada sinal significa
 
-A primeira coluna da tabela mostra o que vai acontecer no próximo envio:
+A primeira coluna da tabela, e a árvore depois de cada ponto de status, mostram o que vai acontecer no próximo
+envio:
 
 | Sinal | Significado |
 |---|---|
 | **+** (verde) | Novo: criado no envio |
-| **●** (âmbar) | Alterado: passe o mouse para ver quais campos |
-| **✖** (vermelho) | Excluído no envio |
-| **!** (vermelho) | A Meta recusou a última tentativa: passe o mouse ou veja *Last error* em Properties |
+| **●** (ponto âmbar) | Alterado: passe o mouse para ver quais campos ("Changed: Daily budget") |
+| **○** (anel âmbar) | Só algo dentro dele mudou: um conjunto de anúncios ou anúncio numa campanha, um anúncio num conjunto. Passe o mouse para ver quanto ("Changes inside: 1 ad set, 2 ads") |
+| **×** (vermelho) | Excluído no envio |
+| **!** (vermelho) | A Meta recusou o último envio ou a última conferência: passe o mouse ou veja *Last error* em Properties |
 
 Os valores alterados ficam em âmbar na tabela e, em Properties, o nome do campo fica âmbar, com um **↺** para
 voltar ao valor da Meta. Passe o mouse sobre o nome para ver o valor que está na Meta.
@@ -77,7 +81,7 @@ atenção (com problemas, cobrança); vermelho, reprovado ou excluído.
   | `a\|b` | contém *a* ou *b* |
 
 - **View ▾ → Show** deixa só as linhas ativas, não ativas, em análise ou com problemas, com alterações pendentes
-  ou com erros. **Hide archived/deleted** esconde as linhas arquivadas e excluídas.
+  (campanhas e conjuntos com alterações dentro também contam) ou com erros. **Hide archived/deleted** esconde as linhas arquivadas e excluídas.
 
 Enquanto alguma coisa estiver escondendo linhas, a contagem fica vermelha: **Showing 6 of 11 rows ✖**. Passe o
 mouse sobre ela para ver o motivo e clique nela (ou pressione <kbd>Ctrl</kbd>+<kbd>L</kbd>) para mostrar todas as
@@ -85,8 +89,23 @@ linhas de novo.
 
 As colunas, a ordenação e o Show ficam guardados para a próxima vez que você abrir o editor.
 
+## Numa tela de notebook
+
+A janela abre maximizada quando a tela é pequena demais para ela, e a árvore e o Properties ocupam uma fração da
+largura da tela, para a tabela ficar com pelo menos cerca de metade da janela. Para ganhar espaço:
+
+- **Esconda um painel.** Arraste a borda dele até fechar, ou desmarque no menu **View**: *Campaign and ad set
+  tree*, *Properties* e *Log and results*. Arraste a borda fina de volta, ou marque de novo, para ele voltar.
+- **Log e Results dobram numa linha.** Numa tela com menos de cerca de 1000 pontos de altura eles começam dobrados,
+  e a linha mantém o status. Clique nela (ou no **▴**) para abrir e no **▾** para dobrar. Uma conferência ou um
+  envio abre o painel com os resultados. O editor lembra a sua escolha.
+
+Sem favoritos, o **⭐ Add to favorites** fica no fim da faixa de abas em vez de ocupar uma linha só para ele. Quando
+a tabela está estreita, os botões acima dela passam para a linha de baixo em vez de sumir. As janelas de diálogo
+nunca passam do tamanho da janela: o que não cabe rola.
+
 ## Temas
 
 Em **⚙ Settings → Appearance** você escolhe o tema: Follow Windows, Light, Dark ou **Frutiger Aero**, um visual de
-Windows 7 com painéis de vidro sobre um fundo azul-céu. Você também pode usar a fonte do Windows (Segoe UI) e
-mudar o zoom.
+Windows 7 com painéis de vidro sobre um fundo azul-céu. Você também pode usar a fonte do sistema (Segoe UI no
+Windows) e mudar o zoom.

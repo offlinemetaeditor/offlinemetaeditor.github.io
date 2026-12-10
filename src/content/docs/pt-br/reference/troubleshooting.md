@@ -7,24 +7,25 @@ description: O que fazer quando o token, os limites da Meta ou um envio atrapalh
 
 ### "No Meta access token found"
 
-O editor não encontrou nenhum token na variável de ambiente nem no Gerenciador de Credenciais. Cole um token
-em **⚙ Settings** e clique em **Use for this session** ou **Save**. Veja [Token de acesso](/pt-br/access-token/).
+O editor não encontrou nenhum token na variável de ambiente nem no Gerenciador de Credenciais. Clique em
+**Log in with Facebook** na tela de boas-vindas (**File → Connect account…**), ou cole um token em **⚙ Settings**
+e clique em **Use for this session** ou **Save**. Veja [Token de acesso](/pt-br/access-token/).
 
-### O botão Save não guarda o token
+### O Log in with Facebook não volta para o editor
 
-O **Save** usa o PowerShell SecretManagement, que o Windows não traz por padrão. Faça uma vez a
-[configuração inicial](/pt-br/access-token/#salvar-no-gerenciador-de-credenciais-do-windows) ou, em vez disso,
-guarde o token na variável de ambiente `META_ACCESS_TOKEN`.
+O navegador entrega o login ao editor no seu próprio computador (`127.0.0.1`). Se você entrou por outro
+computador, ou se algo bloqueia esse endereço, use a
+[página do token](/pt-br/access-token/#quando-o-navegador-não-alcança-o-editor) e cole o token que ela mostra.
 
 ### Erro 190, ou "invalid or expired" em Settings
 
-O token expirou, foi revogado ou a pessoa que o criou perdeu o acesso. Gere um novo e passe esse token para o
-editor. Nada do que está no seu computador se perde.
+O token expirou, foi revogado ou a pessoa que o criou perdeu o acesso. Entre com o Facebook de novo, ou passe
+um token novo para o editor. Nada do que está no seu computador se perde.
 
 ### "Missing ads_management" (ou ads_read)
 
-Falta uma permissão no token. Sem `ads_read`, nada é baixado; sem `ads_management`, nada é enviado. Gere um
-token com as duas.
+Falta uma permissão no token. Sem `ads_read`, nada é baixado; sem `ads_management`, nada é enviado. Entre com o
+Facebook de novo e aprove todas as permissões pedidas, ou use um token com as duas.
 
 ### "API limited until 18:42"
 
@@ -95,7 +96,8 @@ Cada pessoa tem a própria cópia. Se as duas mudarem o mesmo campo, o segundo e
 
 ### Funciona no Mac ou no Linux?
 
-Por enquanto, não: os programas são para Windows 10 e 11.
+No Mac, sim: veja [Primeiros passos](/pt-br/getting-started/#instalar). No Linux ainda não há download, mas o
+[código-fonte](https://github.com/offlinemetaeditor/meta-ads-editor) compila e roda lá.
 
 ### Posso enviar imagens e vídeos novos?
 

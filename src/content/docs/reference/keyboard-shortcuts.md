@@ -15,7 +15,7 @@ shows its key.
 | <kbd>Ctrl</kbd>+<kbd>N</kbd> | Add an account in a new tab: a downloaded one, or one from Meta |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd> | Get recent changes: download from Meta (your edits are kept) |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Get recent changes with more data: also pixels, conversions and audiences |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Check changes: Meta validates them and applies nothing |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Check changes: Meta validates them and applies nothing (also in **⬆ Push ▾**) |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Post changes: shows what will be sent; nothing goes before you confirm |
 | <kbd>Ctrl</kbd>+<kbd>I</kbd> | Import a CSV file |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> | Import from text: paste rows |
@@ -56,6 +56,8 @@ shows its key.
 | <kbd>Alt</kbd>+<kbd>→</kbd> | Down a level, into the selected rows |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Campaigns / Ad sets / Ads |
 | <kbd>F2</kbd> | Edit the name of the selected row (in Properties) |
+| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Edit mode (the settings) / [Analytics mode](/guides/analytics/) (what was spent and got in a period) |
+| <kbd>F5</kbd> | Analytics mode: read the numbers from Meta again |
 
 ## Tabs, favorites and windows
 

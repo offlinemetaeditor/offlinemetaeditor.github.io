@@ -49,10 +49,11 @@ With a single downloaded account, every command uses it. With more, pick one wit
 | `push` | Upload the pending changes; options below |
 | `preview` | Link to Meta's preview: `mae preview <ad or creative id>`; `--format INSTAGRAM_STORY` (or `MOBILE_FEED_STANDARD`, `INSTAGRAM_STANDARD`, `INSTAGRAM_REELS`…), `--open` opens it |
 | `limits` | The account's API limits now (one light call) |
+| `stats` | What the campaigns, ad sets or ads spent and got in a period, read from Meta: `mae stats adsets --period last_30d --sort cpr`. Levels: `campaigns`, `adsets`, `ads`, `account`. Periods: `today`, `yesterday`, `last_7d`, `last_30d`, `this_month`, `last_month`, `maximum` and the others of [Analytics mode](/guides/analytics/), or days: `2026-11-01..2026-11-13`. Sort by `spend`, `results`, `cpr`, `impressions`, `reach`, `clicks`, `ctr`, `cpc`, `cpm`, `leads`, `purchases` or `roas`; `--limit 10` shows the first 10 |
 | `library` | Pixels, custom conversions and audiences, and where they are used; `--refresh` downloads them again |
 | `events` | Event counts of a pixel, read from Meta: `mae events [pixel id] --days 7` |
 | `audience` | `mae audience <id>` shows an audience; `mae audience <id> include <ad set ids>` (or `exclude`, `remove`) changes ad sets, as a local edit |
-| `token` | The access token: `status`, `set`, `logout`, `login`, `delete`. See [Access token](/access-token/) |
+| `token` | The access token: `status`, `set`, `connect`, `logout`, `login`, `delete`. See [Access token](/access-token/) |
 | `gui` | Open the editor |
 | `path` | Print the path of the account's file |
 | `mcp` | Serve the editor to AI agents over MCP; `--allow-push` lets them push too. See [AI agents (MCP)](/guides/ai-agents/) |

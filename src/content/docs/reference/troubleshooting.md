@@ -7,24 +7,25 @@ description: What to do when the token, Meta's limits or a push get in the way, 
 
 ### "No Meta access token found"
 
-The editor found no token in the environment variable or in Credential Manager. Paste one in **⚙ Settings**
-and click **Use for this session** or **Save**. See [Access token](/access-token/).
+The editor found no token in the environment variable or in Credential Manager. Click **Log in with
+Facebook** on the welcome screen (**File → Connect account…**), or paste a token in **⚙ Settings** and click
+**Use for this session** or **Save**. See [Access token](/access-token/).
 
-### Save does not store the token
+### Log in with Facebook doesn't come back to the editor
 
-**Save** uses PowerShell SecretManagement, which Windows does not have by default. Run the
-[one-time setup](/access-token/#save-it-in-windows-credential-manager), or keep the token in the
-`META_ACCESS_TOKEN` environment variable instead.
+The browser hands the login to the editor on your own computer (`127.0.0.1`). If you logged in on another
+computer, or something blocks that address, use the
+[token page](/access-token/#when-the-browser-cant-reach-the-editor) and paste the token it shows.
 
 ### Error 190, or "invalid or expired" in Settings
 
-The token expired, was revoked, or the person who created it lost access. Generate a new one and give it to
-the editor. Nothing on your computer is lost.
+The token expired, was revoked, or the person who created it lost access. Log in with Facebook again, or
+give the editor a new token. Nothing on your computer is lost.
 
 ### "Missing ads_management" (or ads_read)
 
 The token lacks a permission. Without `ads_read` nothing downloads; without `ads_management` nothing uploads.
-Generate a token with both.
+Log in with Facebook again and approve every permission it asks for, or use a token with both.
 
 ### "API limited until 18:42"
 
@@ -94,7 +95,8 @@ Each person has their own copy. If both change the same field, the second push r
 
 ### Does it work on Mac or Linux?
 
-Not for now: the programs are for Windows 10 and 11.
+On a Mac, yes: see [Getting started](/getting-started/#install). On Linux there is no download yet, but the
+[source code](https://github.com/offlinemetaeditor/meta-ads-editor) builds and runs there.
 
 ### Can I upload new images and videos?
 

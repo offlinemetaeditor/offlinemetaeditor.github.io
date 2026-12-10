@@ -15,7 +15,7 @@ mostra a sua tecla.
 | <kbd>Ctrl</kbd>+<kbd>N</kbd> | Adicionar uma conta em uma nova aba: uma já baixada ou uma direto da Meta |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd> | Get recent changes: baixar da Meta (suas edições são mantidas) |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Get recent changes with more data: também pixels, conversões e públicos |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Check changes: a Meta valida as alterações e não aplica nada |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Check changes: a Meta valida as alterações e não aplica nada (também em **⬆ Push ▾**) |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Post changes: mostra o que vai ser enviado; nada sai antes de você confirmar |
 | <kbd>Ctrl</kbd>+<kbd>I</kbd> | Importar um arquivo CSV |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> | Import from text: colar linhas |
@@ -56,6 +56,8 @@ mostra a sua tecla.
 | <kbd>Alt</kbd>+<kbd>→</kbd> | Descer um nível, para dentro das linhas selecionadas |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Nível Campaigns / Ad sets / Ads |
 | <kbd>F2</kbd> | Editar o nome da linha selecionada (em Properties) |
+| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Modo Edit (as configurações) / [modo Analytics](/pt-br/guides/analytics/) (quanto foi gasto e trazido num período) |
+| <kbd>F5</kbd> | Modo Analytics: ler os números na Meta de novo |
 
 ## Abas, favoritos e janelas
 

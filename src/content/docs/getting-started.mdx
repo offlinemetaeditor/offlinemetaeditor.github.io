@@ -6,7 +6,7 @@ description: Install Offline Meta Editor, give it your access token, download an
 import { Steps } from '@astrojs/starlight/components';
 import Download from '../../components/Download.astro';
 
-Offline Meta Editor is a Windows program for Meta ad accounts. You download an account, edit it on your
+Offline Meta Editor is a program for Meta ad accounts, for Windows and Mac. You download an account, edit it on your
 computer, ask Meta to check the changes and then upload them. This page takes you from nothing to your first
 change.
 
@@ -17,38 +17,49 @@ on something that is paused.
 
 ## What you need
 
-- **Windows 10 or 11**, 64-bit.
-- **A Meta access token** that can reach your ad accounts, with the `ads_read` permission to download and
-  `ads_management` to upload. [Access token](/access-token/) explains how to get one.
+- **Windows 10 or 11** (64-bit), or **macOS 11 or newer** (Apple Silicon or Intel).
+- **A Facebook login** that can reach your ad accounts in Ads Manager. The editor gets its access token
+  from it; [Access token](/access-token/) has the details and other ways.
 - **Internet** to download, check and upload. Editing, browsing and filtering work offline.
 
 ## Install
 
 <Download />
 
-There are two programs, and neither needs an installer:
+On the download page, pick the file for your computer:
 
-- `mae-gui.exe` is the editor, with its window. This is the one most people want.
-- `mae.exe` is the [command line](/reference/command-line/): the same operations, for scripts.
+| File | What it is |
+|---|---|
+| `…-windows-x86_64-setup.exe` | **Windows installer.** Installs the editor for everyone or only for you, with a Start menu entry. It can also put the command line on the PATH. Uninstall it from *Settings → Apps*. |
+| `…-windows-x86_64-portable.zip` | **Windows, no install.** Unzip it anywhere, even on a USB stick, and double-click `mae-gui.exe`. |
+| `…-macos.zip` | **Mac**, Apple Silicon and Intel. Unzip it and drag **Meta Ads Offline Editor** to Applications. |
 
-Put them in a folder of your choice, for example `C:\Programs\Offline Meta Editor`, and double-click
-`mae-gui.exe`. To update, replace the files with newer ones: your accounts and settings live elsewhere
-(see [Settings and data folder](/reference/settings-and-data/)).
+There are two programs. `mae-gui` is the editor, with its window, and is the one most people want. `mae` is
+the [command line](/reference/command-line/): the same operations, for scripts. On a Mac, both are inside the
+app.
+
+To update, install the new version over the old one (or replace the files of the portable version). Your
+accounts and settings live elsewhere, so they stay (see [Settings and data folder](/reference/settings-and-data/)).
 
 :::note[Windows protected your PC]
 The programs are not code-signed yet, so Windows SmartScreen may stop the first start. Click
 **More info**, then **Run anyway**.
 :::
 
+:::note[On a Mac: "cannot be opened" or "cannot be checked"]
+The app is not notarized by Apple yet. The first time, open **System Settings → Privacy & Security**,
+scroll down and click **Open Anyway** next to the editor's name. You only need to do this once. The first time
+the command line reads the token the app saved, the Mac asks for permission: click **Always Allow**.
+:::
+
 ## First run
 
 <Steps>
 
-1. **Give the editor your token.** Click **⚙** at the right end of the toolbar (or press
-   <kbd>Ctrl</kbd>+<kbd>,</kbd>). Under *Use a different access token*, paste the token and click
-   **Use for this session**, or **Save** to keep it. Then click **Test token**: the editor shows whose token
-   it is, its permissions and when it expires. [Access token](/access-token/) has the details and the other
-   ways to provide it.
+1. **Log in.** The editor opens on a welcome screen. Click **Log in with Facebook**, choose the businesses
+   and ad accounts the editor may use in your browser, and approve. The editor comes back to the front,
+   connected, and remembers the login next time. [Access token](/access-token/) has the details and the
+   other ways to connect.
 
 2. **Download an account.** Click **📂 Accounts** (or press <kbd>Ctrl</kbd>+<kbd>O</kbd>). Under
    *Ad accounts on Meta*, click **Load list**, find the account and click **Download**. Big accounts take
@@ -65,16 +76,19 @@ The programs are not code-signed yet, so Windows SmartScreen may stop the first 
    (changed) and the toolbar button now reads **⬆ Push 1 change**. Your change is saved on your computer
    by itself.
 
-5. **Check it.** Click **✔ Check** (<kbd>Ctrl</kbd>+<kbd>K</kbd>). Meta runs its validations and applies
-   nothing; the result shows in the **Results** tab at the bottom.
+5. **Check it.** Click the **▾** at the right end of **⬆ Push**, then **✔ Check changes**
+   (<kbd>Ctrl</kbd>+<kbd>K</kbd>). Meta runs its validations and applies nothing; the result shows in
+   **Results** at the bottom.
 
-6. **Send it.** Click **⬆ Push 1 change** (<kbd>Ctrl</kbd>+<kbd>P</kbd>). The window lists every
-   operation, with old and new values. Click **⬆ Push 1 change(s) now** to send it, or **Cancel**.
+6. **Send it.** Click **⬆ Push 1 change** (<kbd>Ctrl</kbd>+<kbd>P</kbd>). The window lists the changes
+   by campaign, ad set and ad, with old and new values, and a box on each to leave it for later. Click
+   **⬆ Push 1 change(s) now** to send it, or **Cancel**.
 
 </Steps>
 
-Changed your mind before pushing? Select the row and click **↺ Revert**, or press
-<kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo the last edit.
+Changed your mind before pushing? Select the row and click **↺ Revert**, press
+<kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo the last edit, or throw away many changes at once with
+**⬆ Push ▾ → Discard changes**.
 
 ## Next steps
 

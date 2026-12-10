@@ -46,6 +46,7 @@ export default defineConfig({
 						'guides/editor-window',
 						'guides/campaigns-and-ad-sets',
 						'guides/ads',
+						'guides/analytics',
 						'guides/bulk-changes',
 						'guides/check-and-push',
 						'guides/spreadsheets',

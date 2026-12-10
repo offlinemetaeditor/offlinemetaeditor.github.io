@@ -9,13 +9,14 @@ import WindowMap from '../../../components/WindowMap.astro';
 
 1. **Menu.** Every command, with its keyboard shortcut at the right.
 2. **Tabs.** Each tab shows one account with its own view. See [Tabs and favorites](/guides/tabs-and-favorites/).
-3. **Toolbar.** The account's name, id, currency, time zone and when it was downloaded; **API 12%** is how
-   much of Meta's limit the account has used (see [How syncing works](/reference/how-sync-works/#api-limits)).
-   At the right: **📂 Accounts**, **Audiences**, **Events Manager**, **⟳ Download**, **✔ Check**,
-   **⬆ Push N changes** and **⚙** Settings. "unsaved" appears for a moment after an edit, until the editor
-   saves it.
+3. **Toolbar.** The buttons: **📂 Accounts**, **Audiences**, **Events Manager**, **⬇ Download**,
+   **⬆ Push N changes** (its **▾** holds **✔ Check** and **Discard changes**) and **⚙** Settings. Then the
+   account's name, id, currency, time zone and when it was downloaded; **API 12%** is how much of Meta's
+   limit the account has used (see [How syncing works](/reference/how-sync-works/#api-limits)). **⚠ Login
+   ends in N d** appears when your login is about to end: click it to log in again. "unsaved" appears for a
+   moment after an edit, until the editor saves it.
 4. **Favorites bar.** Saved selections and views. Tools → Favorites bar hides it.
-5. **Tree.** The campaigns and their ad sets, with a status dot. Click a campaign to see its ad sets, or an ad
+5. **Tree.** The campaigns and their ad sets, with a status dot and the mark of their pending changes. Click a campaign to see its ad sets, or an ad
    set to see its ads; <kbd>Ctrl</kbd>+click adds or removes one. The box at the top searches, and the two
    lists below order the tree (Meta's order, name, active first, newest, oldest, biggest budget, pending
    changes first) and filter it.
@@ -39,14 +40,15 @@ the selected rows, and <kbd>Alt</kbd>+<kbd>←</kbd> comes back up.
 
 ## What the marks mean
 
-The first column of the table shows what will happen on the next push:
+The first column of the table, and the tree after each status dot, show what will happen on the next push:
 
 | Mark | Meaning |
 |---|---|
 | **+** (green) | New: created on push |
-| **●** (amber) | Changed: point at it to see which fields |
-| **✖** (red) | Deleted on push |
-| **!** (red) | Meta refused the last attempt: point at it, or see *Last error* in Properties |
+| **●** (amber dot) | Changed: point at it to see which fields ("Changed: Daily budget") |
+| **○** (amber ring) | Only something inside it changed: an ad set or ad in a campaign, an ad in an ad set. Point at it to see how much ("Changes inside: 1 ad set, 2 ads") |
+| **×** (red) | Deleted on push |
+| **!** (red) | Meta refused the last push or check: point at it, or see *Last error* in Properties |
 
 Changed values are amber in the table, and in Properties the field's name is amber with a **↺** to put back
 Meta's value. Point at the name to see the value on Meta.
@@ -73,16 +75,31 @@ billing); red is rejected or deleted.
   | `empty` / `!empty` | is empty / is not empty |
   | `a\|b` | contains *a* or *b* |
 
-- **View ▾ → Show** keeps only active, not active, in review or with issues, with pending changes, or with
-  errors. **Hide archived/deleted** hides those.
+- **View ▾ → Show** keeps only active, not active, in review or with issues, with pending changes (campaigns
+  and ad sets with changes inside count too), or with errors. **Hide archived/deleted** hides those.
 
 While anything hides rows, the count turns red: **Showing 6 of 11 rows ✖**. Point at it to see why, and click
 it (or press <kbd>Ctrl</kbd>+<kbd>L</kbd>) to show every row again.
 
 Columns, sorting and Show are remembered the next time you open the editor.
 
+## On a laptop screen
+
+The window opens maximized when the screen is too small for it, and the tree and Properties take a share of
+the screen's width, so the table keeps at least about half the window. To make more room:
+
+- **Hide a panel.** Drag its edge shut, or untick it in the **View** menu: *Campaign and ad set tree*,
+  *Properties* and *Log and results*. Drag the thin edge back, or tick it again, to bring it back.
+- **Log and Results fold to one line.** On a screen under about 1000 points tall they start folded, and the
+  line keeps the status. Click it (or **▴**) to open them, **▾** to fold them. A check or a push opens them
+  on their results. The editor remembers your choice.
+
+Without favorites, **⭐ Add to favorites** waits at the end of the tab strip instead of taking a line of its
+own. When the table is narrow, the buttons above it wrap to the next line instead of going out of sight.
+Dialogs never grow past the window: what doesn't fit scrolls.
+
 ## Themes
 
 **⚙ Settings → Appearance** picks the theme: follow Windows, Light, Dark or **Frutiger Aero**, a Windows 7
-look with glass panels over a sky-blue background. You can also use the Windows font (Segoe UI) and change
-the zoom.
+look with glass panels over a sky-blue background. You can also use the system's font (Segoe UI on Windows)
+and change the zoom.
